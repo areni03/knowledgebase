@@ -1,0 +1,99 @@
+version: '3.8'
+
+services:
+
+  # ── PHP + Apache (your web app) ──────────────────────────────
+  php-app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: php-app
+    ports:
+      - "8080:80"           # visit http://localhost:8080
+    volumes:
+      - ./app:/var/www/html # your PHP code folder → Apache web root
+    depends_on:
+      - mysql-db
+    environment:
+      - DB_HOST=mysql-db
+      - DB_NAME=knowledgebase
+      - DB_USER=kbuser
+      - DB_PASS=kbpassword
+    networks:
+      - knowledge_net
+    restart: unless-stopped
+
+  # ── MySQL 8 database ─────────────────────────────────────────
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-db
+    ports:
+      - "3306:3306"         # internal only (phpMyAdmin connects here)
+    volumes:
+      - ./mysql_data:/var/lib/mysql   # data persists between restarts
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: knowledgebase
+      MYSQL_USER: kbuser
+      MYSQL_PASSWORD: kbpassword
+    networks:
+      - knowledge_net
+    restart: unless-stopped
+
+  # ── phpMyAdmin (database GUI) ─────────────────────────────────
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin
+    ports:
+      - "8081:80"           # visit http://localhost:8081
+    environment:
+      PMA_HOST: mysql-db
+      PMA_USER: root
+      PMA_PASSWORD: rootpassword
+    depends_on:
+      - mysql-db
+    networks:
+      - knowledge_net
+    restart: unless-stopped
+
+  # ── Ollama (local AI model server) ───────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"       # REST API (used by php-app internally)
+    volumes:
+      - ./ollama_data:/root/.ollama   # downloaded models stored here
+    networks:
+      - knowledge_net
+    restart: unless-stopped
+    # If you have an NVIDIA GPU, uncomment these 4 lines:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+
+  # ── Open WebUI (chat interface for Ollama) ────────────────────
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    ports:
+      - "3000:8080"         # visit http://localhost:3000
+    volumes:
+      - open_webui_data:/app/backend/data
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+    depends_on:
+      - ollama
+    networks:
+      - knowledge_net
+    restart: unless-stopped
+
+# ── Named volumes ─────────────────────────────────────────────
+volumes:
+  open_webui_data:
+
+# ── Internal network (all containers talk to each other) ──────
+networks:
+  knowledge_net:
+    driver: bridge

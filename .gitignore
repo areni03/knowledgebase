@@ -1,0 +1,4 @@
+mysql_data/
+ollama_data/
+.env
+*.log
