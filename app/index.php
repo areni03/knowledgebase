@@ -1,19 +1,6 @@
 <?php
-// ============================================================
-// index.php — Login page
-// ============================================================
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-// If already logged in, go to dashboard
-if (isset($_SESSION['user_id'])) {
-    header("Location: /dashboard.php");
-    exit();
-}
-
-// Grab error message from URL if any
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
+if (isset($_SESSION['user_id'])) { header("Location: /dashboard.php"); exit(); }
 $error = isset($_GET['error']) ? htmlspecialchars($_GET['error']) : '';
 ?>
 <!DOCTYPE html>
@@ -21,40 +8,64 @@ $error = isset($_GET['error']) ? htmlspecialchars($_GET['error']) : '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Knowledge Base — Login</title>
+    <title>Login — Knowledge Base</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
     <style>
-        body { font-family: sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
-        .box { background: white; padding: 40px; border-radius: 8px; width: 100%; max-width: 400px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
-        h2 { margin: 0 0 24px; font-size: 22px; color: #333; }
-        label { display: block; margin-bottom: 6px; font-size: 15px; color: #444; font-weight: bold; }
-        input { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; margin-bottom: 18px; box-sizing: border-box; }
-        button { width: 100%; padding: 14px; font-size: 17px; background: #1a56db; color: white; border: none; border-radius: 6px; cursor: pointer; }
-        button:hover { background: #1447b5; }
-        .error { background: #fee; border: 1px solid #f99; color: #c00; padding: 12px; border-radius: 6px; margin-bottom: 18px; font-size: 14px; }
+        body { background: linear-gradient(135deg, #1e3a5f 0%, #1a56db 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .login-wrap { width: 100%; max-width: 460px; }
+        .login-logo { text-align: center; margin-bottom: 28px; }
+        .login-logo h1 { color: white; font-size: 1.7rem; margin-bottom: 6px; }
+        .login-logo p  { color: rgba(255,255,255,0.75); font-size: 0.95rem; }
+        .login-card { background: white; border-radius: 16px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
+        .login-card h2 { font-size: 1.3rem; color: #1a202c; margin-bottom: 28px; text-align: center; }
+        .login-footer { text-align: center; margin-top: 20px; font-size: 0.82rem; color: rgba(255,255,255,0.6); }
     </style>
 </head>
 <body>
-<div class="box">
-    <h2>Knowledge Base Login</h2>
+<div class="login-wrap">
 
-    <?php if ($error): ?>
-        <div class="error"><?= $error ?></div>
-    <?php endif; ?>
+    <div class="login-logo">
+        <h1>📚 Knowledge Base</h1>
+        <p>Government Knowledge & Solutions Portal</p>
+    </div>
 
-    <form action="/includes/auth.php" method="POST">
-        <input type="hidden" name="csrf_token"
-               value="<?= $_SESSION['csrf_token'] = bin2hex(random_bytes(32)) ?>">
+    <div class="login-card">
+        <h2>Sign in to your account</h2>
 
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username"
-               placeholder="Enter your username" required autocomplete="username">
+        <?php if ($error): ?>
+            <div class="alert alert-error">⚠️ <?= $error ?></div>
+        <?php endif; ?>
 
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password"
-               placeholder="Enter your password" required autocomplete="current-password">
+        <form action="/includes/auth.php" method="POST">
+            <input type="hidden" name="csrf_token"
+                   value="<?= $_SESSION['csrf_token'] = bin2hex(random_bytes(32)) ?>">
 
-        <button type="submit">Login</button>
-    </form>
+            <div class="form-group">
+                <label class="form-label" for="username">
+                    Username <span class="required">*</span>
+                </label>
+                <input class="form-control" type="text" id="username" name="username"
+                       placeholder="Enter your username" required autocomplete="username" autofocus>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">
+                    Password <span class="required">*</span>
+                </label>
+                <input class="form-control" type="password" id="password" name="password"
+                       placeholder="Enter your password" required autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;font-size:1.05rem">
+                🔑 Login
+            </button>
+        </form>
+    </div>
+
+    <div class="login-footer">
+        If you cannot log in, contact your system administrator.
+    </div>
+
 </div>
 </body>
 </html>
