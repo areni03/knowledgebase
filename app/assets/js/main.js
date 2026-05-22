@@ -1,6 +1,6 @@
 // ============================================================
 // assets/js/main.js
-// All JavaScript for the Knowledge Base project
+// All JavaScript for the G&G Support Portal
 // Covers:
 //   1. Category chain dropdowns (Category → Sub → Sub-title)
 //   2. Live search with debounce

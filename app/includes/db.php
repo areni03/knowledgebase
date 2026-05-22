@@ -6,6 +6,9 @@
 // needs to talk to the database
 // ============================================================
 
+// Load security headers on every page
+//require_once __DIR__ . '/security_headers.php';
+
 // These match the environment variables in docker-compose.yml
 define('DB_HOST', 'mysql-db');        // container name = hostname inside Docker
 define('DB_NAME', 'knowledgebase');

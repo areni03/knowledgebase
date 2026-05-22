@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/../includes/auth_guard.php';
-require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/./includes/auth_guard.php';
+require_once __DIR__ . '/./includes/db.php';
 require_role(['system_admin', 'admin']);
 
 $page_title = 'Dashboard';
@@ -11,7 +11,7 @@ $pending_sol     = (int)$pdo->query("SELECT COUNT(*) FROM solutions WHERE status
 $open_flags      = (int)$pdo->query("SELECT COUNT(*) FROM flags WHERE status='open'")->fetchColumn();
 $active_ann      = (int)$pdo->query("SELECT COUNT(*) FROM announcements WHERE is_active=1")->fetchColumn();
 
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/./includes/header.php';
 ?>
 
 <div id="dashboard-stats">
@@ -55,4 +55,4 @@ require_once __DIR__ . '/../includes/header.php';
 
 </div><!-- end dashboard-stats -->
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/./includes/footer.php'; ?>

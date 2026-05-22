@@ -59,7 +59,7 @@ $categories = $pdo->query("SELECT id, name, parent_id FROM categories ORDER BY n
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Search Solutions — Knowledge Base</title>
+    <title>Search Solutions — G&G Support Portal</title>
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
@@ -74,8 +74,8 @@ $role_label = ['system_admin'=>'System Admin','admin'=>'Admin','user'=>'User'][$
 ?>
 <aside class="sidebar">
     <div class="sidebar-brand">
-        <div class="brand-title">📚 Knowledge Base</div>
-        <div class="brand-sub">Government Knowledge Portal</div>
+        <div class="brand-title">🛡️ G&G Support Portal</div>
+        <div class="brand-sub">Government Support System</div>
     </div>
     <div class="sidebar-user">
         <div class="avatar"><?= $initials ?></div>

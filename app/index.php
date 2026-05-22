@@ -8,7 +8,7 @@ $error = isset($_GET['error']) ? htmlspecialchars($_GET['error']) : '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login — Knowledge Base</title>
+    <title>Login — G&G Support Portal</title>
     <link rel="stylesheet" href="/assets/css/style.css">
     <style>
         body { background: linear-gradient(135deg, #1e3a5f 0%, #1a56db 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -25,8 +25,8 @@ $error = isset($_GET['error']) ? htmlspecialchars($_GET['error']) : '';
 <div class="login-wrap">
 
     <div class="login-logo">
-        <h1>📚 Knowledge Base</h1>
-        <p>Government Knowledge & Solutions Portal</p>
+        <h1>🛡️ G&G Support Portal</h1>
+        <p>Government Support & Solutions Portal</p>
     </div>
 
     <div class="login-card">
